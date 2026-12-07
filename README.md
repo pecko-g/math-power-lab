@@ -1,2 +1,6 @@
 # math-power-lab
-Website with a dashboard for practicing power and root calculations (Vibe Coded). 
+Interaktives Mathetraining für Klasse 8 mit Potenzen, Quadratwurzeln und Wahrscheinlichkeitsrechnung.
+
+Öffne `index.html` im Browser oder veröffentliche das Verzeichnis über GitHub Pages. Die App braucht keine Installation. Für die Offline-Nutzung müssen `index.html`, `css/` und `js/` zusammen vorliegen.
+
+Den Entwicklungsstand und geplante Themen findest du in der [Roadmap](ROADMAP.md).
