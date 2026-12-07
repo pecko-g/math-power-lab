@@ -254,5 +254,5 @@ const probability = (() => {
     return numerator * BigInt(possible) === denominator * BigInt(favourable);
   }
 
-  return { makeSetsQuestion, makeLaplaceQuestion, matchesProbability };
+  return { makeSetsQuestion, makeLaplaceQuestion, matchesProbability, fractionForms };
 })();

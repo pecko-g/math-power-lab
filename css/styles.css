@@ -575,3 +575,54 @@ button:focus-visible,input:focus-visible {
 .choices input:checked + span { background: #f6bd48; border-color: #f6bd48; }
 .choices input:focus-visible + span { outline: 3px solid #aebeff; outline-offset: 3px; }
 .choices input:disabled + span { cursor: default; }
+
+#mode[data-group="probability"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr));
+}
+
+.tree-diagram {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 300 / 204;
+  margin: 0 auto 13px;
+}
+.tree-diagram span { position: absolute; }
+.tree-branch {
+  height: 2px;
+  background: #8ca6d9;
+  transform-origin: left center;
+}
+.tree-branch.marked {
+  height: 3px;
+  background: #f6bd48;
+}
+.tree-node,
+.tree-ratio {
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.tree-node {
+  min-width: 24px;
+  padding: 3px 6px;
+  background: #e2eafa;
+  color: #152850;
+  font-size: 13px;
+  font-weight: 850;
+  z-index: 1;
+}
+.tree-ratio {
+  padding: 3px 5px;
+  background: #19366e;
+  color: #f0f5ff;
+  font-size: 13px;
+  font-weight: 750;
+  z-index: 1;
+}
+.tree-ratio.marked {
+  background: #f6bd48;
+  color: #202d43;
+  font-weight: 900;
+}
