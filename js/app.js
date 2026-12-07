@@ -6,6 +6,7 @@
     'group', 'mode', 'level', 'tip', 'stats-topic', 'score', 'streak', 'best', 'accuracy',
     'bar', 'progress', 'history', 'number', 'type', 'prompt', 'equation', 'context', 'form',
     'answer', 'choices', 'format', 'check', 'entry-error', 'feedback', 'hintButton', 'hint', 'next', 'reset',
+    'tree-diagram',
   ].map(id => [id, get(id)]));
   const { group, mode, level, prompt, context, equation, form, answer, choices, format, check,
     feedback, hintButton, hint, next } = elements;
@@ -14,7 +15,7 @@
 
   const groups = {
     arithmetic: { label: 'Potenzen & Wurzeln', modes: ['mixed', 'powers', 'roots'], aggregate: 'mixed' },
-    probability: { label: 'Wahrscheinlichkeit', modes: ['sets', 'laplace'] },
+    probability: { label: 'Wahrscheinlichkeit', modes: ['sets', 'laplace', 'trees', 'path-rule', 'sum-rule'] },
   };
   const practicePowers = difficulty => arithmetic.makeQuestion('powers', difficulty);
   const practiceRoots = difficulty => arithmetic.makeQuestion('roots', difficulty);
@@ -44,6 +45,21 @@
       label: 'Laplace-Experimente',
       makeQuestion: probability.makeLaplaceQuestion,
       tip: () => 'Bei einem Laplace-Experiment sind alle Ergebnisse gleich wahrscheinlich. Dann gilt P(E) = Anzahl der günstigen Ergebnisse / Anzahl aller möglichen Ergebnisse.',
+    },
+    trees: {
+      label: 'Baumdiagramme',
+      makeQuestion: probabilityTree.makeBranchQuestion,
+      tip: () => 'Die Wahrscheinlichkeiten aller Äste, die am selben Knoten beginnen, ergeben zusammen 1.',
+    },
+    'path-rule': {
+      label: 'Pfadregel',
+      makeQuestion: probabilityTree.makePathQuestion,
+      tip: () => 'Entlang eines Pfads multiplizierst du die Wahrscheinlichkeiten der Äste.',
+    },
+    'sum-rule': {
+      label: 'Summenregel',
+      makeQuestion: probabilityTree.makeSumQuestion,
+      tip: () => 'Wenn mehrere Pfade zu einem Ereignis führen, addierst du ihre Pfadwahrscheinlichkeiten.',
     },
   };
   const state = learningProgress.load({
@@ -136,6 +152,7 @@
     prompt.textContent = current.prompt;
     context.textContent = current.context ?? '';
     context.hidden = symbolic;
+    treeDiagram.render(elements['tree-diagram'], current.diagram);
     equation.hidden = !symbolic;
     equation.innerHTML = symbolic ? current.display + ' <span aria-hidden="true">= ?</span>' : '';
     questionCard.classList.toggle('interactive', !symbolic);
@@ -159,6 +176,7 @@
     setHint(false);
     next.hidden = true;
     elements.tip.textContent = modes[id].tip(state.level);
+    mode.dataset.group = state.group;
     setPressed(group, state.group);
     setPressed(mode, id);
     setPressed(level, state.level);
@@ -222,6 +240,7 @@
     hintButton.hidden = true;
     setHint(false);
     next.hidden = false;
+    if (current.solutionDiagram) treeDiagram.render(elements['tree-diagram'], current.solutionDiagram);
     const correction = current.kind === 'arithmetic' ? ` Richtig ist ${String(current.answer).replace('.', ',')}.` : '';
     feedback.hidden = false;
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;

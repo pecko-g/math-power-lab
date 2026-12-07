@@ -18,9 +18,11 @@
 
 ## v1.2 — Advanced probability
 
-- [ ] Baumdiagramme
-- [ ] Pfadregel
-- [ ] Summenregel
+- [x] Baumdiagramme lesen und fehlende Astwahrscheinlichkeiten ergänzen
+- [x] Pfadregel auf zweistufige Zufallsexperimente anwenden
+- [x] Summenregel auf Ereignisse mit mehreren Pfaden anwenden
+- [x] Münzwürfe und Urnenaufgaben mit und ohne Zurücklegen üben
+- [x] Lernfortschritt je Thema speichern und Darstellung auf kleinen Bildschirmen prüfen
 
 ## v1.3 — Kreisgeometrie
 

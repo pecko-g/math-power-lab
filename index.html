@@ -10,6 +10,8 @@
   <script defer src="./js/exercise-utils.js"></script>
   <script defer src="./js/arithmetic.js"></script>
   <script defer src="./js/probability.js"></script>
+  <script defer src="./js/probability-tree.js"></script>
+  <script defer src="./js/tree-diagram.js"></script>
   <script defer src="./js/progress.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
@@ -47,6 +49,7 @@
             <h2 class="prompt" id="prompt" tabindex="-1">Berechne das Ergebnis</h2>
             <div class="equation" id="equation" aria-live="polite"></div>
             <p class="context" id="context" hidden></p>
+            <div class="tree-diagram" id="tree-diagram" role="img" hidden></div>
             <form id="form" class="entry" novalidate>
               <input id="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
                 aria-label="Deine Antwort" placeholder="Deine Antwort" maxlength="64">
