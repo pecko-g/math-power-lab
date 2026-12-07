@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11264d">
-  <meta name="description" content="Math Power Lab: Potenzen, Quadratwurzeln und Wahrscheinlichkeit üben – für die 8. Klasse.">
+  <meta name="description" content="Math Power Lab: Potenzen, Quadratwurzeln, Wahrscheinlichkeit und Kreisgeometrie üben – für die 8. Klasse.">
   <title>Math Power Lab · Klasse 8</title>
   <link rel="stylesheet" href="./css/styles.css">
   <script defer src="./js/exercise-utils.js"></script>
@@ -12,6 +12,8 @@
   <script defer src="./js/probability.js"></script>
   <script defer src="./js/probability-tree.js"></script>
   <script defer src="./js/tree-diagram.js"></script>
+  <script defer src="./js/geometry.js"></script>
+  <script defer src="./js/geometry-sketch.js"></script>
   <script defer src="./js/progress.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
@@ -50,11 +52,12 @@
             <div class="equation" id="equation" aria-live="polite"></div>
             <p class="context" id="context" hidden></p>
             <div class="tree-diagram" id="tree-diagram" role="img" hidden></div>
+            <canvas class="geometry-sketch" id="geometry-sketch" width="640" height="400" role="img" hidden></canvas>
             <form id="form" class="entry" novalidate>
               <input id="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
                 aria-label="Deine Antwort" placeholder="Deine Antwort" maxlength="64">
               <fieldset id="choices" class="choices" aria-labelledby="prompt" aria-describedby="context" hidden></fieldset>
-              <p id="format" class="answer-format" hidden>Bruch, Dezimalzahl oder Prozent. Bei periodischen Dezimalzahlen gib einen Bruch ein.</p>
+              <p id="format" class="answer-format" hidden></p>
               <button id="check" type="submit">Prüfen ✓</button>
             </form>
             <p id="entry-error" class="answer-format entry-error" role="alert" hidden></p>

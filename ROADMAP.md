@@ -26,6 +26,10 @@
 
 ## v1.3 — Kreisgeometrie
 
-- [ ] Zusammengesetzte Flächen
-- [ ] Thaleskreis
+- [x] Zusammengesetzte Flächen mit Halbkreisen, Kreisausschnitten und Kreisringen berechnen
+- [x] Thaleskreis, Winkelsumme und die Umkehrung des Satzes des Thales üben
+- [x] Fortschritt je Thema speichern und Aufgaben auf kleinen Bildschirmen prüfen
+
+## Zurückgestellt
+
 - [ ] Kreise und Geraden zeichnen

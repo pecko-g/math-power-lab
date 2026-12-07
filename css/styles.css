@@ -626,3 +626,15 @@ button:focus-visible,input:focus-visible {
   color: #202d43;
   font-weight: 900;
 }
+
+#mode[data-group="geometry"] {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.geometry-sketch {
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+  margin: 0 auto 13px;
+}
