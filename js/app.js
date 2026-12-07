@@ -6,7 +6,7 @@
     'group', 'mode', 'level', 'tip', 'stats-topic', 'score', 'streak', 'best', 'accuracy',
     'bar', 'progress', 'history', 'number', 'type', 'prompt', 'equation', 'context', 'form',
     'answer', 'choices', 'format', 'check', 'entry-error', 'feedback', 'hintButton', 'hint', 'next', 'reset',
-    'tree-diagram',
+    'tree-diagram', 'geometry-sketch',
   ].map(id => [id, get(id)]));
   const { group, mode, level, prompt, context, equation, form, answer, choices, format, check,
     feedback, hintButton, hint, next } = elements;
@@ -16,6 +16,7 @@
   const groups = {
     arithmetic: { label: 'Potenzen & Wurzeln', modes: ['mixed', 'powers', 'roots'], aggregate: 'mixed' },
     probability: { label: 'Wahrscheinlichkeit', modes: ['sets', 'laplace', 'trees', 'path-rule', 'sum-rule'] },
+    geometry: { label: 'Kreisgeometrie', modes: ['composite-areas', 'thales'] },
   };
   const practicePowers = difficulty => arithmetic.makeQuestion('powers', difficulty);
   const practiceRoots = difficulty => arithmetic.makeQuestion('roots', difficulty);
@@ -60,6 +61,17 @@
       label: 'Summenregel',
       makeQuestion: probabilityTree.makeSumQuestion,
       tip: () => 'Wenn mehrere Pfade zu einem Ereignis führen, addierst du ihre Pfadwahrscheinlichkeiten.',
+    },
+    'composite-areas': {
+      label: 'Zusammengesetzte Flächen',
+      typeLabel: 'Flächen',
+      makeQuestion: geometry.makeAreaQuestion,
+      tip: () => 'Zerlege die Figur in bekannte Formen. Addiere Teilflächen und ziehe Ausschnitte ab. Die Kreisfläche ist A = π · r².',
+    },
+    thales: {
+      label: 'Thaleskreis',
+      makeQuestion: geometry.makeThalesQuestion,
+      tip: () => 'Liegt C auf dem Halbkreis mit Durchmesser AB, dann ist der Winkel ∠ACB ein rechter Winkel.',
     },
   };
   const state = learningProgress.load({
@@ -148,11 +160,12 @@
     } : { ...exercise, topic: id };
     done = false;
 
-    elements.type.textContent = statsLabel(current.topic).toUpperCase();
+    elements.type.textContent = (modes[current.topic].typeLabel ?? statsLabel(current.topic)).toUpperCase();
     prompt.textContent = current.prompt;
     context.textContent = current.context ?? '';
     context.hidden = symbolic;
     treeDiagram.render(elements['tree-diagram'], current.diagram);
+    geometrySketch.render(elements['geometry-sketch'], current.sketch);
     equation.hidden = !symbolic;
     equation.innerHTML = symbolic ? current.display + ' <span aria-hidden="true">= ?</span>' : '';
     questionCard.classList.toggle('interactive', !symbolic);
@@ -163,10 +176,15 @@
     answer.value = '';
     answer.removeAttribute('aria-invalid');
     const isProbability = current.kind === 'probability';
-    answer.inputMode = isProbability ? 'text' : symbolic ? 'decimal' : 'numeric';
-    answer.placeholder = isProbability ? 'z. B. 1/2' : 'Deine Antwort';
-    answer.setAttribute('aria-describedby', isProbability ? 'context format entry-error' : 'context entry-error');
-    format.hidden = !isProbability;
+    const isArea = current.unit === 'cm²';
+    const answerFormat = isProbability
+      ? 'Bruch, Dezimalzahl oder Prozent. Bei periodischen Dezimalzahlen gib einen Bruch ein.'
+      : current.answerFormat;
+    answer.inputMode = isProbability ? 'text' : symbolic || isArea ? 'decimal' : 'numeric';
+    answer.placeholder = isProbability ? 'z. B. 1/2' : isArea ? 'z. B. 12,34' : 'Deine Antwort';
+    answer.setAttribute('aria-describedby', answerFormat ? 'context format entry-error' : 'context entry-error');
+    format.textContent = answerFormat ?? '';
+    format.hidden = !answerFormat;
     check.hidden = false;
     entryError.hidden = true;
     feedback.hidden = true;
@@ -197,6 +215,12 @@
         const correct = probability.matchesProbability(answer.value, current.answer);
         return correct === null
           ? { error: 'Gib einen Bruch mit einem Nenner größer als 0, eine Dezimalzahl oder eine Prozentzahl ein.' }
+          : { correct };
+      }
+      case 'measurement': {
+        const correct = geometry.matchesMeasurement(answer.value, current.answer, current.unit);
+        return correct === null
+          ? { error: `Gib die Zahl mit oder ohne Einheit (${current.unit}) ein.` }
           : { correct };
       }
       case 'number': {
@@ -241,6 +265,7 @@
     setHint(false);
     next.hidden = false;
     if (current.solutionDiagram) treeDiagram.render(elements['tree-diagram'], current.solutionDiagram);
+    if (current.solutionSketch) geometrySketch.render(elements['geometry-sketch'], current.solutionSketch);
     const correction = current.kind === 'arithmetic' ? ` Richtig ist ${String(current.answer).replace('.', ',')}.` : '';
     feedback.hidden = false;
     feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
